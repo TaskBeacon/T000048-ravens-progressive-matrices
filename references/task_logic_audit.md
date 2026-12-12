@@ -27,7 +27,7 @@
   - Each condition label is a unique item ID from the item bank
 - Runtime-generated trial values:
   - Matrix cell content, answer options, and trial-specific shapes are generated deterministically from the item spec
-  - The generator uses the task seed plus the item label so the same participant always sees the same item sequence
+  - The configured order is fixed. The block seed and item category determine an answer-position permutation.
   - The default bank lives in `src/utils.DEFAULT_TRIAL_BANK`; config files define the human-readable instructions, timing, and trigger map
   - The runtime uses an open-access Raven-style proxy because the canonical Raven item set is copyrighted
 
@@ -42,7 +42,7 @@
 
 2. State name: blank_screen
    - Onset trigger: `blank_onset`
-   - Stimuli shown: white blank screen
+   - Stimuli shown: black blank screen
    - Valid keys: none
    - Timeout behavior: fixed 100 ms
    - Next state: matrix_response_open
@@ -140,8 +140,8 @@ For every screen with multiple simultaneous options/stimuli:
   - Readability/overlap checks: single-stimulus screen, no overlap risk
   - Rationale: gives practice-only response guidance without interrupting scored items
 
-- Screen name: block break / goodbye
-  - Stimulus IDs shown together: `block_break_text` and `good_bye_text`
+- Screen name: goodbye
+  - Stimulus IDs shown together: `good_bye`
   - Layout anchors (`pos`): centered
   - Size/spacing (`height`, width, wrap): centered wrapped text with summary metrics
   - Readability/overlap checks: single-stimulus screen, no overlap risk
@@ -154,7 +154,7 @@ For every screen with multiple simultaneous options/stimuli:
 - `block_onset`: block start
 - `block_end`: block end
 - `fixation_onset`: fixation cross onset
-- `blank_onset`: white blank screen between fixation and matrix
+- `blank_onset`: black blank screen between fixation and matrix
 - `matrix_response_open_onset`: matrix response window open
 - `matrix_response_warning_onset`: last 5 s warning window
 - `response_1` / `response_2` / `response_3` / `response_4`: option selection triggers
@@ -174,7 +174,7 @@ For every screen with multiple simultaneous options/stimuli:
 
 ## 8. Inference Log
 
-- Decision: use an open-access matrix reasoning item bank as the implementation proxy rather than the copyrighted Raven item set
+- Decision: use original locally generated rule combinations informed by the open-access matrix reasoning paradigm
   - Why inference was required: the classic Raven items are not freely reusable
   - Citation-supported rationale: the MaRs-IB paper explicitly says its items were designed to be similar to Raven's matrices and are open access
 
@@ -194,3 +194,11 @@ For every screen with multiple simultaneous options/stimuli:
 
 - Participant-facing labels/instructions/options should be config-defined whenever possible.
 - `src/run_trial.py` should not hardcode participant-facing text that would require code edits for localization.
+
+## Interpretation and data
+
+This experimental task uses original geometric items. It has no standardized Raven scores, published item calibration or IQ norms. The easy, medium and hard labels identify rule families. They have no demonstrated difficulty ranking. T000048 and T000049 once shared an item bank. Store the task ID, revision and configuration with each dataset.
+
+The default seed 2026 yields a block seed of 15613. Within each four-item scored family, each answer position is correct once. Number keys 1 through 4 correspond to top left, top right, bottom left and bottom right. Read the ordered shape, count, angle and arrangement from `options_json`. A diamond is a square rotated by 45 degrees. Item rules and answer positions remain fixed when the warning appears.
+
+All 15 rows are retained. Filter on `practice == false` to recover the 12 scored rows. Accuracy uses all scored items, including omissions. The mean uses only correct scored RTs, in seconds in the export and milliseconds on the final screen. Missing means display as a dash. A final timeout has an empty key and missing RT. Only the final window can emit code 45. Warning RT adds the configured 25 seconds to the second-window RT. This is a nominal timing reconstruction, subject to display and keyboard latency.

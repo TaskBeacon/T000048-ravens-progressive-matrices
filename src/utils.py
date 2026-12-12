@@ -29,166 +29,31 @@ DEFAULT_MATRIX_POSITIONS = {
 }
 
 DEFAULT_OPTION_POSITIONS = {
-    "top_left": (-180.0, -190.0),
-    "top_right": (180.0, -190.0),
-    "bottom_left": (-180.0, -310.0),
-    "bottom_right": (180.0, -310.0),
+    "top_left": (-180.0, -148.0),
+    "top_right": (180.0, -148.0),
+    "bottom_left": (-180.0, -248.0),
+    "bottom_right": (180.0, -248.0),
 }
 
 DEFAULT_MATRIX_PANEL_SIZE = 88.0
-DEFAULT_OPTION_PANEL_SIZE = (132.0, 92.0)
+DEFAULT_OPTION_PANEL_SIZE = (132.0, 88.0)
 
 DEFAULT_TRIAL_BANK: dict[str, dict[str, Any]] = {
-    "practice_01": {
-        "practice": True,
-        "category": "practice",
-        "template": "shape_cols_count_rows",
-        "shape_cycle": ["square", "triangle", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.24,
-    },
-    "practice_02": {
-        "practice": True,
-        "category": "practice",
-        "template": "shape_rows_count_cols",
-        "shape_cycle": ["triangle", "diamond", "square"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.24,
-    },
-    "practice_03": {
-        "practice": True,
-        "category": "practice",
-        "template": "shape_cols_count_rows_rotation_phase",
-        "shape_cycle": ["diamond", "square", "triangle"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.235,
-    },
-    "easy_01": {
-        "practice": False,
-        "category": "easy",
-        "template": "shape_cols_count_rows",
-        "shape_cycle": ["square", "triangle", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 45.0, 90.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.235,
-    },
-    "easy_02": {
-        "practice": False,
-        "category": "easy",
-        "template": "shape_rows_count_cols",
-        "shape_cycle": ["triangle", "square", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 45.0, 90.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.235,
-    },
-    "easy_03": {
-        "practice": False,
-        "category": "easy",
-        "template": "shape_cols_count_rows",
-        "shape_cycle": ["diamond", "triangle", "square"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 45.0, 90.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.235,
-    },
-    "easy_04": {
-        "practice": False,
-        "category": "easy",
-        "template": "shape_rows_count_cols",
-        "shape_cycle": ["square", "diamond", "triangle"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 45.0, 90.0],
-        "symbol_layout": "horizontal",
-        "symbol_size_scale": 0.235,
-    },
-    "medium_01": {
-        "practice": False,
-        "category": "medium",
-        "template": "shape_cols_count_rows_rotation_phase",
-        "shape_cycle": ["square", "diamond", "triangle"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "vertical",
-        "symbol_size_scale": 0.225,
-    },
-    "medium_02": {
-        "practice": False,
-        "category": "medium",
-        "template": "shape_rows_count_cols_rotation_phase",
-        "shape_cycle": ["triangle", "square", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "vertical",
-        "symbol_size_scale": 0.225,
-    },
-    "medium_03": {
-        "practice": False,
-        "category": "medium",
-        "template": "shape_cols_count_rows_rotation_phase",
-        "shape_cycle": ["diamond", "triangle", "square"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "vertical",
-        "symbol_size_scale": 0.225,
-    },
-    "medium_04": {
-        "practice": False,
-        "category": "medium",
-        "template": "shape_rows_count_cols_rotation",
-        "shape_cycle": ["square", "triangle", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "vertical",
-        "symbol_size_scale": 0.225,
-    },
-    "hard_01": {
-        "practice": False,
-        "category": "hard",
-        "template": "shape_cols_count_rows_rotation_phase",
-        "shape_cycle": ["diamond", "square", "triangle"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "triad",
-        "symbol_size_scale": 0.21,
-    },
-    "hard_02": {
-        "practice": False,
-        "category": "hard",
-        "template": "shape_rows_count_cols_rotation_phase",
-        "shape_cycle": ["triangle", "diamond", "square"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "triad",
-        "symbol_size_scale": 0.21,
-    },
-    "hard_03": {
-        "practice": False,
-        "category": "hard",
-        "template": "shape_cols_count_rows_rotation_phase",
-        "shape_cycle": ["square", "triangle", "diamond"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "triad",
-        "symbol_size_scale": 0.21,
-    },
-    "hard_04": {
-        "practice": False,
-        "category": "hard",
-        "template": "shape_rows_count_cols_rotation_phase",
-        "shape_cycle": ["diamond", "triangle", "square"],
-        "count_cycle": [1, 2, 3],
-        "rotation_cycle": [0.0, 30.0, 60.0],
-        "symbol_layout": "triad",
-        "symbol_size_scale": 0.21,
-    },
+    "practice_01": {'practice': True, 'category': 'practice', 'template': 'shape_cols_count_rows', 'shape_cycle': ['square', 'triangle', 'diamond'], 'count_cycle': [1, 2, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "practice_02": {'practice': True, 'category': 'practice', 'template': 'shape_rows_count_cols', 'shape_cycle': ['triangle', 'diamond', 'square'], 'count_cycle': [1, 3, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "practice_03": {'practice': True, 'category': 'practice', 'template': 'shape_cols_count_rows_rotation_phase', 'shape_cycle': ['diamond', 'square', 'triangle'], 'count_cycle': [2, 1, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "easy_01": {'practice': False, 'category': 'easy', 'template': 'shape_cols_count_rows', 'shape_cycle': ['square', 'triangle', 'diamond'], 'count_cycle': [3, 1, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "easy_02": {'practice': False, 'category': 'easy', 'template': 'shape_rows_count_cols', 'shape_cycle': ['triangle', 'square', 'diamond'], 'count_cycle': [3, 1, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "easy_03": {'practice': False, 'category': 'easy', 'template': 'shape_cols_count_rows', 'shape_cycle': ['diamond', 'triangle', 'square'], 'count_cycle': [3, 2, 1], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "easy_04": {'practice': False, 'category': 'easy', 'template': 'shape_rows_count_cols', 'shape_cycle': ['square', 'diamond', 'triangle'], 'count_cycle': [1, 2, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'horizontal', 'symbol_size_scale': 0.18},
+    "medium_01": {'practice': False, 'category': 'medium', 'template': 'shape_cols_count_rows_rotation_phase', 'shape_cycle': ['square', 'diamond', 'triangle'], 'count_cycle': [1, 3, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'vertical', 'symbol_size_scale': 0.18},
+    "medium_02": {'practice': False, 'category': 'medium', 'template': 'shape_rows_count_cols_rotation_phase', 'shape_cycle': ['triangle', 'square', 'diamond'], 'count_cycle': [2, 1, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'vertical', 'symbol_size_scale': 0.18},
+    "medium_03": {'practice': False, 'category': 'medium', 'template': 'shape_cols_count_rows_rotation_phase', 'shape_cycle': ['diamond', 'triangle', 'square'], 'count_cycle': [2, 3, 1], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'vertical', 'symbol_size_scale': 0.18},
+    "medium_04": {'practice': False, 'category': 'medium', 'template': 'shape_rows_count_cols_rotation', 'shape_cycle': ['square', 'triangle', 'diamond'], 'count_cycle': [3, 1, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'vertical', 'symbol_size_scale': 0.18},
+    "hard_01": {'practice': False, 'category': 'hard', 'template': 'shape_cols_count_rows_rotation_phase', 'shape_cycle': ['diamond', 'square', 'triangle'], 'count_cycle': [3, 2, 1], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'triad', 'symbol_size_scale': 0.18},
+    "hard_02": {'practice': False, 'category': 'hard', 'template': 'shape_rows_count_cols_rotation_phase', 'shape_cycle': ['triangle', 'diamond', 'square'], 'count_cycle': [1, 2, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'triad', 'symbol_size_scale': 0.18},
+    "hard_03": {'practice': False, 'category': 'hard', 'template': 'shape_cols_count_rows_rotation_phase', 'shape_cycle': ['square', 'triangle', 'diamond'], 'count_cycle': [1, 3, 2], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'triad', 'symbol_size_scale': 0.18},
+    "hard_04": {'practice': False, 'category': 'hard', 'template': 'shape_rows_count_cols_rotation_phase', 'shape_cycle': ['diamond', 'triangle', 'square'], 'count_cycle': [2, 1, 3], 'rotation_cycle': [0, 30, 60], 'symbol_layout': 'triad', 'symbol_size_scale': 0.18},
 }
 
 
@@ -227,17 +92,6 @@ def _coerce_sequence(value: Any, default: Iterable[Any]) -> list[Any]:
         if items:
             return items
     return list(default)
-
-
-def _trial_rng(*, overall_seed: int, block_idx: int, trial_id: int, condition_label: str) -> random.Random:
-    condition_hash = sum(ord(ch) for ch in str(condition_label))
-    mixed_seed = (
-        (int(overall_seed) * 1_000_003)
-        + ((int(block_idx) + 1) * 1_009)
-        + (int(trial_id) * 97)
-        + condition_hash
-    ) % (2**32)
-    return random.Random(mixed_seed)
 
 
 def get_trial_spec(settings: Any, condition_label: str) -> dict[str, Any]:
@@ -312,100 +166,26 @@ def _feature_signature(feature: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
-def _advance_unique(
-    base_feature: dict[str, Any],
-    *,
-    shape_cycle: list[str],
-    count_cycle: list[int],
-    rotation_cycle: list[float],
-    shape_step: int = 0,
-    count_step: int = 0,
-    rotation_step: int = 0,
-    force_rotation_visible: bool = False,
-) -> dict[str, Any]:
-    shape = str(base_feature["shape"])
-    count = int(base_feature["count"])
-    rotation = float(base_feature["rotation"])
-    layout = str(base_feature.get("layout", "horizontal"))
-
-    if shape_step:
-        shape_idx = shape_cycle.index(shape) if shape in shape_cycle else 0
-        shape = str(shape_cycle[(shape_idx + shape_step) % len(shape_cycle)])
-
-    if count_step:
-        count_idx = count_cycle.index(count) if count in count_cycle else 0
-        count = int(count_cycle[(count_idx + count_step) % len(count_cycle)])
-
-    if rotation_step:
-        rotation_idx = 0
-        for idx, candidate in enumerate(rotation_cycle):
-            if round(float(candidate), 4) == round(rotation, 4):
-                rotation_idx = idx
-                break
-        rotation = float(rotation_cycle[(rotation_idx + rotation_step) % len(rotation_cycle)])
-
-    if force_rotation_visible and shape == "circle":
-        shape_idx = shape_cycle.index(shape) if shape in shape_cycle else 0
-        shape = str(shape_cycle[(shape_idx + 1) % len(shape_cycle)])
-
-    return {"shape": shape, "count": count, "rotation": rotation, "layout": layout}
-
-
-def _option_variants(
-    correct_feature: dict[str, Any],
-    *,
-    shape_cycle: list[str],
-    count_cycle: list[int],
-    rotation_cycle: list[float],
-) -> list[dict[str, Any]]:
-    shape_variant = _advance_unique(correct_feature, shape_cycle=shape_cycle, count_cycle=count_cycle, rotation_cycle=rotation_cycle, shape_step=1)
-    count_variant = _advance_unique(correct_feature, shape_cycle=shape_cycle, count_cycle=count_cycle, rotation_cycle=rotation_cycle, count_step=1)
-    rotation_variant = _advance_unique(
-        correct_feature,
-        shape_cycle=shape_cycle,
-        count_cycle=count_cycle,
-        rotation_cycle=rotation_cycle,
-        rotation_step=1,
-        force_rotation_visible=True,
-    )
-
-    variants = [shape_variant, count_variant, rotation_variant]
-    unique_variants: list[dict[str, Any]] = []
-    seen = {_feature_signature(correct_feature)}
-    for variant in variants:
-        sig = _feature_signature(variant)
-        if sig in seen:
-            # Fall back to a more visible change if the first pass duplicated the correct answer.
-            variant = _advance_unique(
-                variant,
-                shape_cycle=shape_cycle,
-                count_cycle=count_cycle,
-                rotation_cycle=rotation_cycle,
-                shape_step=1,
-                count_step=1,
-                rotation_step=1,
-                force_rotation_visible=True,
-            )
-            sig = _feature_signature(variant)
-        if sig in seen:
-            continue
-        unique_variants.append(variant)
-        seen.add(sig)
-
-    while len(unique_variants) < 3:
-        unique_variants.append(
-            _advance_unique(
-                correct_feature,
-                shape_cycle=shape_cycle,
-                count_cycle=count_cycle,
-                rotation_cycle=rotation_cycle,
-                shape_step=len(unique_variants) + 1,
-                count_step=1,
-                rotation_step=1,
-                force_rotation_visible=True,
-            )
-        )
-    return unique_variants[:3]
+def option_order(spec: dict[str, Any], seed: int) -> list[dict[str, Any]]:
+    """Balance the answer position in each four-item level, independently of trial IDs."""
+    correct = _resolve_feature(spec, 2, 2)
+    shape, count, angle = [spec[k] for k in ("shape_cycle", "count_cycle", "rotation_cycle")]
+    if any(len(set(v)) != 3 for v in (shape, count, angle)):
+        raise ValueError("Each feature must have three distinct values")
+    variants = [
+        dict(correct, shape=shape[0]),
+        dict(correct, count=count[0]),
+        dict(correct, rotation=angle[(angle.index(correct["rotation"]) + 1) % 3]),
+    ]
+    label = spec["condition_label"]
+    level, index = label.split("_")
+    rng = random.Random(seed + sum(ord(c) for c in level))
+    keys = list(range(4))
+    rng.shuffle(keys)
+    for _ in range(int(index)):
+        rng.shuffle(variants)
+    variants.insert(keys[int(index)-1], correct)
+    return variants
 
 
 def _symbol_positions(count: int, layout: str, spread: float) -> list[tuple[float, float]]:
@@ -512,7 +292,7 @@ def _build_symbol_cluster(
     count = int(feature.get("count", 1))
     rotation = float(feature.get("rotation", 0.0))
     shape = str(feature.get("shape", "square"))
-    spread = float(symbol_size) * 0.75
+    spread = float(symbol_size) * 1.65
     offsets = _symbol_positions(count, layout, spread)
     stimuli: list[Any] = []
     for dx, dy in offsets:
@@ -562,13 +342,6 @@ def build_matrix_scene(
 ) -> dict[str, Any]:
     """Build the 3x3 matrix and the four answer cards for a Raven-style item."""
     layout = dict(getattr(settings, "layout", {}) or {})
-    rng = _trial_rng(
-        overall_seed=int(getattr(settings, "overall_seed", 2026)),
-        block_idx=int(block_idx),
-        trial_id=int(trial_id),
-        condition_label=str(trial_spec.get("condition_label", "")),
-    )
-
     option_key_map = dict(getattr(settings, "option_key_map", {}) or {})
     if not option_key_map and isinstance(layout.get("option_key_map"), dict):
         option_key_map = dict(layout.get("option_key_map", {}) or {})
@@ -637,15 +410,7 @@ def build_matrix_scene(
             )
 
     correct_feature = _resolve_feature(trial_spec, 2, 2)
-    distractor_features = _option_variants(
-        correct_feature,
-        shape_cycle=list(trial_spec["shape_cycle"]),
-        count_cycle=list(trial_spec["count_cycle"]),
-        rotation_cycle=list(trial_spec["rotation_cycle"]),
-    )
-
-    options = [correct_feature] + distractor_features
-    rng.shuffle(options)
+    options = option_order(trial_spec, int(settings.block_seed[block_idx]))
 
     option_records: list[dict[str, Any]] = []
     correct_key = ""
@@ -668,7 +433,7 @@ def build_matrix_scene(
             line_width=option_line_width,
         )
         stimuli.append(panel)
-        symbol_size = float(min(option_panel_size)) * max(0.20, symbol_size_scale * 1.08)
+        symbol_size = float(min(option_panel_size)) * symbol_size_scale
         stimuli.extend(
             _build_symbol_cluster(
                 win=win,

@@ -31,25 +31,13 @@ DEFAULT_CONFIG_BY_MODE = {
 }
 
 
-def _prepare_voice_assets(stim_bank: StimBank, settings: TaskSettings) -> StimBank:
-    voice_name = str(getattr(settings, "voice_name", "en-US-AriaNeural"))
-    if bool(getattr(settings, "voice_enabled", True)):
-        stim_bank = stim_bank.convert_to_voice("instruction_text", voice=voice_name)
-
-        trial_bank = dict(getattr(settings, "trial_bank", {}) or {})
-        for condition_label, spec in trial_bank.items():
-            sentence_text = str(dict(spec).get("sentence_text", "")).strip()
-            if not sentence_text:
-                continue
-            stim_bank.add_voice(str(condition_label), sentence_text, voice=voice_name)
-
-    return stim_bank
-
-
 def run(options: TaskRunOptions):
     """Run task in human/qa/sim mode with one auditable runtime flow."""
     task_root = Path(__file__).resolve().parent
     cfg = load_config(str(options.config_path))
+
+    if options.mode == "human" and ("qa" in cfg["raw"] or "sim" in cfg["raw"]):
+        raise ValueError("Human runs cannot use diagnostic configs")
 
     output_dir: Path | None = None
     runtime_scope = nullcontext()
@@ -88,7 +76,8 @@ def run(options: TaskRunOptions):
         win, kb = initialize_exp(settings)
 
         stim_bank = StimBank(win, cfg["stim_config"])
-        stim_bank = _prepare_voice_assets(stim_bank, settings)
+        if settings.voice_enabled and options.mode == "human":
+            stim_bank.convert_to_voice("instruction_text", voice=settings.voice_name)
         stim_bank = stim_bank.preload_all()
 
         settings.save_to_json()
@@ -103,13 +92,19 @@ def run(options: TaskRunOptions):
         instruction.wait_and_continue()
 
         all_data = []
-        condition_weights = settings.resolve_condition_weights()
+        labels = settings.conditions
+        if (settings.total_blocks != 1 or len(labels) != settings.total_trials
+                or len(set(labels)) != len(labels) or settings.trials_per_block != len(labels)
+                or list(settings.response_keys) != ["1", "2", "3", "4"]
+                or labels[:3] != ["practice_01", "practice_02", "practice_03"]):
+            raise ValueError("Invalid matrix schedule or response mapping")
+        settings.run_mode = options.mode
 
         for block_i in range(settings.total_blocks):
             if options.mode not in ("qa", "sim"):
-                count_down(win, 3, color="black")
+                count_down(win, 3, color="white")
 
-            block_seed = int(getattr(settings, "overall_seed", 2026)) + (block_i * 1009)
+            block_seed = settings.block_seed[block_i]
             block = (
                 BlockUnit(
                     block_id=f"block_{block_i}",
@@ -121,7 +116,7 @@ def run(options: TaskRunOptions):
                 .generate_conditions(
                     n_trials=int(settings.trials_per_block),
                     condition_labels=list(getattr(settings, "conditions", [])),
-                    weights=condition_weights,
+                    weights=None,
                     order="sequential",
                     seed=block_seed,
                 )
@@ -139,42 +134,17 @@ def run(options: TaskRunOptions):
                 .to_dict(all_data)
             )
 
-            block_trials = block.get_all_data()
-            correct_trials = [trial for trial in block_trials if bool(trial.get("response_correct", False))]
-            accuracy = (len(correct_trials) / len(block_trials)) if block_trials else 0.0
-            rts = [
-                float(trial["response_rt"])
-                for trial in correct_trials
-                if isinstance(trial.get("response_rt"), (int, float))
-            ]
-            mean_rt = (sum(rts) / len(rts)) if rts else 0.0
-            timeout_count = sum(1 for trial in block_trials if bool(trial.get("timed_out", False)))
-
-            StimUnit("block", win, kb, runtime=trigger_runtime).add_stim(
-                stim_bank.get_and_format(
-                    "block_break",
-                    block_num=block_i + 1,
-                    total_blocks=settings.total_blocks,
-                    block_accuracy=accuracy,
-                    mean_rt_ms=mean_rt * 1000.0,
-                    timeout_count=timeout_count,
-                )
-            ).wait_and_continue()
-
-        total_correct = sum(1 for trial in all_data if bool(trial.get("response_correct", False)))
-        total_timeouts = sum(1 for trial in all_data if bool(trial.get("timed_out", False)))
-        all_rts = [
-            float(trial["response_rt"])
-            for trial in all_data
-            if bool(trial.get("response_correct", False)) and isinstance(trial.get("response_rt"), (int, float))
-        ]
-        total_accuracy = (total_correct / len(all_data)) if all_data else 0.0
-        mean_rt_ms = (sum(all_rts) / len(all_rts) * 1000.0) if all_rts else 0.0
+        scored = [row for row in all_data if not row["practice"]]
+        correct = [row for row in scored if row["response_correct"]]
+        total_timeouts = sum(row["timed_out"] for row in scored)
+        rts = [row["response_rt"] for row in correct if row["response_rt"] is not None]
+        total_accuracy = f"{len(correct)/len(scored):.1%}" if scored else "—"
+        mean_rt_ms = f"{1000*sum(rts)/len(rts):.0f} ms" if rts else "—"
 
         StimUnit("goodbye", win, kb, runtime=trigger_runtime).add_stim(
             stim_bank.get_and_format(
                 "good_bye",
-                total_trials=len(all_data),
+                total_trials=len(scored),
                 total_accuracy=total_accuracy,
                 mean_rt_ms=mean_rt_ms,
                 total_timeouts=total_timeouts,

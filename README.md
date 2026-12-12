@@ -4,10 +4,10 @@
 |---|---|
 | Name | Raven's Progressive Matrices |
 | Version | v0.1.0-dev |
-| URL / Repository | `E:\Taskbeacon\T000048-ravens-progressive-matrices` |
+| URL / Repository | `https://github.com/TaskBeacon/T000048-ravens-progressive-matrices` |
 | Short Description | Behavioral proxy for matrix reasoning with 3x3 abstract pattern completion |
 | Created By | TaskBeacon build pipeline |
-| Date Updated | 2026-04-16 |
+| Date Updated | 2026-12-12 |
 | PsyFlow Version | 0.1.12 |
 | PsychoPy Version | 2025.2.4 |
 | Modality | Behavior |
@@ -33,7 +33,6 @@ The build uses a fixed 15-item ordered bank:
 | Initialize Runtime | Create the PsychoPy window, keyboard, triggers, and stimulus bank. |
 | Show Instructions | Present the Raven-style instructions and key mapping. |
 | Run Block | Present the fixed 15-item bank in sequential order. |
-| Show Block Break | Display accuracy, mean correct RT, and timeout count. |
 | Save Outputs | Write CSV data and the settings JSON to the mode output folder. |
 | Finish | Present the goodbye screen, send the end trigger, and quit PsychoPy. |
 
@@ -42,7 +41,7 @@ The build uses a fixed 15-item ordered bank:
 | Step | Description |
 |---|---|
 | Fixation | Show a centered fixation cross for 0.5 s. |
-| Blank Screen | Show a white blank screen for 0.1 s between fixation and stimulus onset. |
+| Blank Screen | Show a black blank screen for 0.1 s between fixation and stimulus onset. |
 | Matrix Response Open | Show the 3x3 matrix, four answer cards, and response prompt for up to 25 s. |
 | Matrix Response Warning | Show the same matrix plus a clock warning banner for the last 5 s if needed. |
 | Practice Feedback | Show correctness feedback for practice items only. |
@@ -82,11 +81,10 @@ The build uses a fixed 15-item ordered bank:
 |---|---|
 | `instruction_text` | Intro screen explaining the matrix task, practice structure, and response keys. |
 | `fixation` | Center fixation cross. |
-| `blank_screen` | Brief white inter-stimulus screen. |
+| `blank_screen` | Brief black inter-stimulus screen. |
 | `response_prompt` | Prompt shown during the response window. |
 | `clock_warning` | Final-5-second warning banner. |
 | `practice_feedback_correct` / `practice_feedback_incorrect` / `practice_feedback_timeout` | Practice-only feedback screens. |
-| `block_break` | Block summary with accuracy, mean RT, and timeouts. |
 | `good_bye` | Final task summary and exit screen. |
 
 ### d. Timing
@@ -95,8 +93,8 @@ The build uses a fixed 15-item ordered bank:
 |---|---|
 | `timing.fixation_duration` | `0.5` s |
 | `timing.blank_duration` | `0.1` s |
-| `timing.response_open_duration` | `25,000` ms (`25.0` s) |
-| `timing.response_warning_duration` | `5,000` ms (`5.0` s) |
+| `timing.response_open_duration` | `25.0` s |
+| `timing.response_warning_duration` | `5.0` s |
 | `timing.feedback_duration` | `0.8` s |
 | `timing.iti_duration` | `0.6` s |
 
@@ -117,6 +115,19 @@ The build uses a fixed 15-item ordered bank:
 
 ## 4. Methods (for academic publication)
 
-Participants completed a nonverbal matrix reasoning task implemented in PsychoPy/PsyFlow. Each trial presented a 3x3 abstract matrix with one missing cell and four candidate answer cards. Participants selected the best completion with a 4-choice keyboard mapping.
+Each trial presents a 3x3 abstract matrix with one missing cell and four candidate answer cards. Participants select the best completion with a 4-choice keyboard mapping.
 
 The build uses a fixed short-form bank with practice items first and scored items afterward. Matrix features are generated deterministically from the task seed and item label so the task is reproducible for auditing, simulation, and plotting while remaining free of copyrighted Raven stimulus assets.
+
+## Interpretation and data
+
+This experimental task uses original geometric items. It has no standardized Raven scores, published item calibration or IQ norms. The easy, medium and hard labels identify rule families. They have no demonstrated difficulty ranking. T000048 and T000049 once shared an item bank. Store the task ID, revision and configuration with each dataset.
+
+The default seed 2026 yields a block seed of 15613. Within each four-item scored family, each answer position is correct once. Number keys 1 through 4 correspond to top left, top right, bottom left and bottom right. Read the ordered shape, count, angle and arrangement from `options_json`. A diamond is a square rotated by 45 degrees. Item rules and answer positions remain fixed when the warning appears.
+
+All 15 rows are retained. Filter on `practice == false` to recover the 12 scored rows. Accuracy uses all scored items, including omissions. The mean uses only correct scored RTs, in seconds in the export and milliseconds on the final screen. Missing means display as a dash. A final timeout has an empty key and missing RT. Only the final window can emit code 45. Warning RT adds the configured 25 seconds to the second-window RT. This is a nominal timing reconstruction, subject to display and keyboard latency.
+
+
+## Local checks
+
+Run `python -m pytest -q tests` in the configured PsyFlow environment. Each diagnostic profile contains the first three practice items and one scored item per rule family. The human entry point rejects diagnostic profiles.

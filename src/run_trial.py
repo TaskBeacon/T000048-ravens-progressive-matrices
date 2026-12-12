@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from functools import partial
+import json
 from typing import Any
 
 from psyflow import StimUnit, next_trial_id, set_trial_context
@@ -13,18 +14,6 @@ def _selected_label(display_items: list[dict[str, Any]], response_key: str) -> s
         if str(item.get("key", "")) == str(response_key):
             return str(item.get("position_label", ""))
     return ""
-
-
-def _duration(settings: Any, name: str, fallback: float) -> float:
-    timing = dict(getattr(settings, "timing", {}) or {})
-    value = timing.get(name, fallback)
-    try:
-        duration = float(value)
-        if name in {"response_open_duration", "response_warning_duration"} and duration > 100.0:
-            return duration / 1000.0
-        return duration
-    except Exception:
-        return float(fallback)
 
 
 def run_trial(
@@ -44,12 +33,12 @@ def run_trial(
     block_idx_val = int(block_idx) if block_idx is not None else 0
 
     trial_spec = get_trial_spec(settings, condition_label)
-    fixation_duration = _duration(settings, "fixation_duration", 0.5)
-    blank_duration = _duration(settings, "blank_duration", 0.1)
-    response_open_duration = _duration(settings, "response_open_duration", 25000.0)
-    response_warning_duration = _duration(settings, "response_warning_duration", 5000.0)
-    feedback_duration = _duration(settings, "feedback_duration", 0.8)
-    iti_duration = _duration(settings, "iti_duration", 0.6)
+    fixation_duration = float(settings.fixation_duration)
+    blank_duration = float(settings.blank_duration)
+    response_open_duration = float(settings.response_open_duration)
+    response_warning_duration = float(settings.response_warning_duration)
+    feedback_duration = float(settings.feedback_duration)
+    iti_duration = float(settings.iti_duration)
 
     response_keys = [str(key) for key in list(getattr(settings, "response_keys", list(OPTION_KEY_ORDER)))]
     if not response_keys:
@@ -66,19 +55,9 @@ def run_trial(
         show_numbers=True,
         show_clock_warning=False,
     )
-    scene_warning = build_matrix_scene(
-        win=win,
-        settings=settings,
-        trial_id=trial_id,
-        block_idx=block_idx_val,
-        trial_spec=trial_spec,
-        show_numbers=True,
-        show_clock_warning=True,
-    )
-
     scene_open_stimuli = list(scene_open["stimuli"])
     scene_open_stimuli.append(stim_bank.get("response_prompt"))
-    scene_warning_stimuli = list(scene_warning["stimuli"])
+    scene_warning_stimuli = list(scene_open["stimuli"])
     scene_warning_stimuli.append(stim_bank.get("response_prompt"))
     scene_warning_stimuli.append(stim_bank.get("clock_warning"))
 
@@ -91,6 +70,10 @@ def run_trial(
 
     trial_data: dict[str, Any] = {
         "trial_id": trial_id,
+        "subject_id": settings.subject_id,
+        "run_mode": settings.run_mode,
+        "schedule_seed": int(settings.block_seed[block_idx_val]),
+        "options_json": json.dumps([item["feature"] for item in scene_open["options"]], separators=(",", ":")),
         "block_id": block_id_val,
         "block_idx": block_idx_val,
         "condition": condition_label,
@@ -176,7 +159,6 @@ def run_trial(
         duration=response_open_duration,
         onset_trigger=settings.triggers.get("matrix_response_open_onset"),
         response_trigger={key: settings.triggers.get(f"response_{key}") for key in response_keys},
-        timeout_trigger=settings.triggers.get("response_timeout"),
     ).to_dict(trial_data)
 
     open_response = matrix_open_unit.get_state("response", None)
@@ -185,7 +167,7 @@ def run_trial(
     response_rt: float | None
     response_phase = "open"
 
-    if open_response is None:
+    if not response_key:
         matrix_warning_unit = make_unit(unit_label="matrix_response_warning").add_stim(scene_warning_stimuli)
         set_trial_context(
             matrix_warning_unit,
@@ -219,10 +201,10 @@ def run_trial(
 
         warning_response = matrix_warning_unit.get_state("response", None)
         warning_rt = matrix_warning_unit.get_state("rt", None)
-        if warning_response is not None:
+        if warning_response:
             response_key = str(warning_response)
             response_phase = "warning"
-            response_rt = response_open_duration + float(warning_rt or 0.0)
+            response_rt = response_open_duration + float(warning_rt) if warning_rt is not None else None
         else:
             response_rt = None
             response_phase = "timeout"
